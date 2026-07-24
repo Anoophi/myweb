@@ -203,7 +203,7 @@
                             <i class="fas fa-graduation-cap"></i>
                             <div>
                                 <span class="info-label">Education</span>
-                                <span class="info-value">B.Tech in Computer Science</span>
+                                <span class="info-value">B.C.A Computer Science</span>
                             </div>
                         </div>
                         <div class="info-card">
@@ -217,7 +217,7 @@
                             <i class="fas fa-map-marker-alt"></i>
                             <div>
                                 <span class="info-label">Location</span>
-                                <span class="info-value">New York, USA</span>
+                                <span class="info-value">India,haryana,fbd</span>
                             </div>
                         </div>
                         <div class="info-card">
@@ -539,6 +539,8 @@
                         </div>
                     </div>
                 </div>
+
+                
 
                 <!-- Project 2: E-Commerce Website -->
                 <div class="col-lg-4 col-md-6 project-item" data-category="react fullstack" data-aos="fade-up" data-aos-delay="200">
@@ -1079,7 +1081,7 @@
                                 </div>
                                 <div class="contact-text">
                                     <span class="contact-label">Email</span>
-                                    <a href="mailto:johndoe@email.com">johndoe@email.com</a>
+                                    <a href="mailto:johndoe@email.com">mauryaanoop@gmail.com</a>
                                 </div>
                             </div>
                             <div class="contact-item">
@@ -1088,7 +1090,7 @@
                                 </div>
                                 <div class="contact-text">
                                     <span class="contact-label">Phone</span>
-                                    <a href="tel:+1234567890">+1 (234) 567-890</a>
+                                    <a href="tel:+1234567890">+91 9711184723</a>
                                 </div>
                             </div>
                             <div class="contact-item">
@@ -1097,7 +1099,7 @@
                                 </div>
                                 <div class="contact-text">
                                     <span class="contact-label">Location</span>
-                                    <span>New York, USA</span>
+                                    <span>India haryana,fbd</span>
                                 </div>
                             </div>
                         </div>
@@ -1151,22 +1153,7 @@
                     </form>
                 </div>
             </div>
-            <!-- Google Map -->
-            <div class="map-wrapper" data-aos="fade-up" data-aos-delay="300">
-                <div class="map-container glass-card">
-                    <iframe
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d387193.30591910525!2d-74.25986432970718!3d40.697149413097!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2s!4v1699999999999!5m2!1sen!2s"
-                        width="100%"
-                        height="350"
-                        style="border:0; border-radius: 12px;"
-                        allowfullscreen=""
-                        loading="lazy"
-                        referrerpolicy="no-referrer-when-downgrade">
-                    </iframe>
-                </div>
-            </div>
-        </div>
-    </section>
+
 
     <!-- Footer -->
     <footer class="footer">
@@ -1222,50 +1209,51 @@
 
 <script>
 /**
- * Iframe 元素高亮注入脚本
- * 需要在目标网站中引入此脚本来支持跨域 iframe 高亮功能
+ * Iframe Element Highlight Injection Script
+ * This script needs to be included in the target website to support cross-origin iframe highlighting.
  *
- * 使用方法：
- * 1. 将此脚本添加到目标网站的 HTML 中
- * 2. 或通过浏览器扩展、用户脚本等方式注入
+ * Usage:
+ * 1. Add this script to the HTML of the target website.
+ * 2. Or inject it using browser extensions, user scripts (e.g., Tampermonkey), etc.
  */
+
 
 (function () {
   "use strict";
 
-  // 检查是否在 iframe 中
+ 
+// Check if inside an iframe
   if (window.self === window.top) {
-    return; // 不在 iframe 中，不执行
+    return;
   }
 
-  // 检查是否已经初始化过
   if (window.__iframeHighlightInitialized) {
     return;
   }
   window.__iframeHighlightInitialized = true;
-  console.log("Iframe 高亮脚本已加载");
+  console.log("Iframe Highlighting script loaded.");
 
-  // 创建高亮覆盖层
+// Create a highlight overlay
   var overlay = document.createElement("div");
   overlay.id = "iframe-highlight-overlay";
   overlay.style.cssText = "\n    position: fixed;\n    top: 0;\n    left: 0;\n    width: 100vw;\n    height: 100vh;\n    pointer-events: none;\n    z-index: 999999;\n    overflow: hidden;\n  ";
 
-  // 创建悬停高亮框（虚线边框）
+  // Create a hover highlight box (dashed border)
   var highlightBox = document.createElement("div");
   highlightBox.id = "iframe-highlight-box";
   highlightBox.style.cssText = "\n    position: absolute;\n    border: 2px dashed #007AFF;\n    background: rgba(0, 122, 255, 0.08);\n    pointer-events: none;\n    display: none;\n    transition: all 0.1s ease;\n    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.8);\n    border-radius: 2px;\n  ";
 
-  // 创建选中节点的常驻高亮框（实线边框）
+// Create a persistent highlight box (solid border) for the selected node
   var selectedBox = document.createElement("div");
   selectedBox.id = "iframe-selected-box";
   selectedBox.style.cssText = "\n    position: absolute;\n    border: 2px solid #007AFF;\n    pointer-events: none;\n    display: none;\n    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.9), 0 0 8px rgba(255, 107, 53, 0.4);\n    border-radius: 2px;\n    z-index: 1000000;\n  ";
 
-  // 创建悬停标签显示
+// Create hover label display
   var tagLabel = document.createElement("div");
   tagLabel.id = "iframe-tag-label";
   tagLabel.style.cssText = "\n    position: absolute;\n    background: #007AFF;\n    color: white;\n    padding: 2px 6px;\n    font-size: 11px;\n    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;\n    border-radius: 2px;\n    pointer-events: none;\n    display: none;\n    white-space: nowrap;\n    z-index: 1000001;\n    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);\n    font-weight: 500;\n  ";
 
-  // 创建选中节点标签
+// Create a label for the selected node
   var selectedLabel = document.createElement("div");
   selectedLabel.id = "iframe-selected-label";
   selectedLabel.style.cssText = "\n    position: absolute;\n    background: #007AFF;\n    color: white;\n    padding: 3px 8px;\n    font-size: 11px;\n    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;\n    border-radius: 3px;\n    pointer-events: none;\n    display: none;\n    white-space: nowrap;\n    z-index: 1000002;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);\n    font-weight: 600;\n  ";
@@ -1275,11 +1263,11 @@
   overlay.appendChild(selectedLabel);
   document.body.appendChild(overlay);
 
-  // 存储当前选中的元素
+// Store the currently selected element
   var selectedElement = null;
   var highlightEnabled = false;
 
-  // 更新选中元素的高亮显示
+ // Update the highlighting of the selected element
   function updateSelectedHighlight(element) {
     console.log("updateSelectedHighlight called with:", element);
     if (!element) {
@@ -1293,18 +1281,18 @@
     var rect = element.getBoundingClientRect();
     console.log("Selected element rect:", rect);
 
-    // 更新选中高亮框位置
+  // Update the position of the selection highlight box
     selectedBox.style.display = "block";
     selectedBox.style.left = "".concat(rect.left - 2, "px");
     selectedBox.style.top = "".concat(rect.top - 2, "px");
     selectedBox.style.width = "".concat(rect.width + 4, "px");
     selectedBox.style.height = "".concat(rect.height + 4, "px");
 
-    // 更新选中标签位置和内容
+  // Update the position and content of the selected tab
     selectedLabel.style.display = "block";
     selectedLabel.textContent = "\u2713 <".concat(element.tagName.toLowerCase(), ">");
 
-    // 计算标签位置，确保不超出视窗
+// Calculate the label position, ensuring it does not extend beyond the viewport.
     var labelTop = rect.top - 28;
     var labelLeft = rect.left;
 
@@ -1313,7 +1301,7 @@
       labelTop = rect.bottom + 5;
     }
 
-    // 如果标签会超出右侧，向左调整
+   // If the label extends beyond the right edge, adjust it to the left.
     var labelWidth = selectedLabel.offsetWidth || 100; // 预估宽度
     if (labelLeft + labelWidth > window.innerWidth - 10) {
       labelLeft = window.innerWidth - labelWidth - 10;
